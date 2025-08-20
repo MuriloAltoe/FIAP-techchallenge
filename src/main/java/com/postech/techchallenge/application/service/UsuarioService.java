@@ -13,4 +13,5 @@ public interface UsuarioService {
     void deletar(Long id);
     void atualizarSenha(Long id, String novaSenha);
     UsuarioResponse login(String userLogin, String senha);
+    void atualizarTipoUsuario(Long id, Long tipoUsuarioId);
 }

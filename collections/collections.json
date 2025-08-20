@@ -150,7 +150,54 @@
                 }
             }
         },
-        "/usuarios/{id}/senha": {
+        "/usuarios/tipo/{id}": {
+            "put": {
+                "tags": [
+                    "usuario-controller"
+                ],
+                "summary": "Atualiza o tipo de usuário",
+                "operationId": "atualizarTipoUsuario",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "tipoUsuarioId",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Tipo de usuário atualizado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UsuarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dados inválidos"
+                    },
+                    "404": {
+                        "description": "Usuário não encontrado"
+                    }
+                }
+            }
+        },
+        "/usuarios/senha/{id}": {
             "put": {
                 "tags": [
                     "usuario-controller"
@@ -185,6 +232,420 @@
                     },
                     "404": {
                         "description": "Usuário não encontrado"
+                    }
+                }
+            }
+        },
+        "/tipos-usuario/{id}": {
+            "get": {
+                "tags": [
+                    "tipo-usuario-controller"
+                ],
+                "summary": "Busca um tipo de usuário pelo ID",
+                "operationId": "buscar_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Tipo de usuário encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Tipo de usuário não encontrado",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "tipo-usuario-controller"
+                ],
+                "summary": "Atualiza um tipo de usuário existente",
+                "operationId": "atualizar_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TipoUsuarioRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Tipo de usuário atualizado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dados inválidos",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Tipo de usuário não encontrado",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno no servidor",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "tipo-usuario-controller"
+                ],
+                "summary": "Remove um tipo de usuário pelo ID",
+                "operationId": "deletar_1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Tipo de usuário removido com sucesso"
+                    },
+                    "404": {
+                        "description": "Tipo de usuário não encontrado"
+                    }
+                }
+            }
+        },
+        "/restaurantes/{id}": {
+            "get": {
+                "tags": [
+                    "restaurante-controller"
+                ],
+                "summary": "Busca um restaurante pelo ID",
+                "operationId": "buscar_2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Restaurante encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Restaurante não encontrado",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "restaurante-controller"
+                ],
+                "summary": "Atualiza um restaurante existente",
+                "operationId": "atualizar_2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RestauranteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Restaurante atualizado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dados inválidos",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Restaurante não encontrado",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno no servidor",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "restaurante-controller"
+                ],
+                "summary": "Remove um restaurante pelo ID",
+                "operationId": "deletar_2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Restaurante removido com sucesso"
+                    },
+                    "404": {
+                        "description": "Restaurante não encontrado"
+                    }
+                }
+            }
+        },
+        "/itens-do-cardapio/{id}": {
+            "get": {
+                "tags": [
+                    "item-do-cardapio-controller"
+                ],
+                "summary": "Busca um item do cardápio pelo ID",
+                "operationId": "buscar_3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Item do cardápio encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Item do cardápio não encontrado",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "item-do-cardapio-controller"
+                ],
+                "summary": "Atualiza um item do cardápio existente",
+                "operationId": "atualizar_3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ItemDoCardapioRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Item do cardápio atualizado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dados inválidos",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Item do cardápio não encontrado",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno no servidor",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "item-do-cardapio-controller"
+                ],
+                "summary": "Remove um item do cardápio pelo ID",
+                "operationId": "deletar_3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Item do cardápio removido com sucesso"
+                    },
+                    "404": {
+                        "description": "Item do cardápio não encontrado"
                     }
                 }
             }
@@ -321,53 +782,225 @@
                     }
                 }
             }
-        }
-    },
-    "components": {
-        "schemas": {
-            "UsuarioRequest": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer",
-                        "format": "int64"
-                    },
-                    "nome": {
-                        "type": "string"
-                    },
-                    "email": {
-                        "type": "string"
-                    },
-                    "userLogin": {
-                        "type": "string"
-                    },
-                    "senha": {
-                        "type": "string"
-                    },
-                    "ultimaAlteracao": {
-                        "type": "string",
-                        "format": "date"
+        },
+        "/tipos-usuario": {
+            "get": {
+                "tags": [
+                    "tipo-usuario-controller"
+                ],
+                "summary": "Lista todos os tipos de usuários",
+                "operationId": "listar_1",
+                "responses": {
+                    "200": {
+                        "description": "Lista de tipos de usuários retornada com sucesso",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },
-            "UsuarioResponse": {
-                "type": "object",
-                "properties": {
-                    "nome": {
-                        "type": "string"
+            "post": {
+                "tags": [
+                    "tipo-usuario-controller"
+                ],
+                "summary": "Cria um novo tipo de usuário",
+                "description": "Recebe dados de um tipo de usuário e o salva no sistema",
+                "operationId": "criar_1",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TipoUsuarioRequest"
+                            }
+                        }
                     },
-                    "email": {
-                        "type": "string"
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Tipo de usuário criado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
                     },
-                    "userLogin": {
-                        "type": "string"
+                    "400": {
+                        "description": "Dados inválidos",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
                     },
-                    "senha": {
-                        "type": "string"
+                    "500": {
+                        "description": "Erro interno no servidor",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TipoUsuarioResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/restaurantes": {
+            "get": {
+                "tags": [
+                    "restaurante-controller"
+                ],
+                "summary": "Lista todos os restaurantes",
+                "operationId": "listar_2",
+                "responses": {
+                    "200": {
+                        "description": "Lista de restaurantes retornada com sucesso",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/RestauranteResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "restaurante-controller"
+                ],
+                "summary": "Cria um novo restaurante",
+                "description": "Recebe dados de um restaurante e o salva no sistema",
+                "operationId": "criar_2",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RestauranteRequest"
+                            }
+                        }
                     },
-                    "ultimaAlteracao": {
-                        "type": "string",
-                        "format": "date"
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Restaurante criado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dados inválidos",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno no servidor",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RestauranteResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/itens-do-cardapio": {
+            "get": {
+                "tags": [
+                    "item-do-cardapio-controller"
+                ],
+                "summary": "Lista todos os itens do cardápio",
+                "operationId": "listar_3",
+                "responses": {
+                    "200": {
+                        "description": "Lista de itens do cardápio retornada com sucesso",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "item-do-cardapio-controller"
+                ],
+                "summary": "Cria um novo item do cardápio",
+                "description": "Recebe dados de um item do cardápio e o salva no sistema",
+                "operationId": "criar_3",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ItemDoCardapioRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Item do cardápio criado com sucesso",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dados inválidos",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno no servidor",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ItemDoCardapioResponse"
+                                }
+                            }
+                        }
                     }
                 }
             }

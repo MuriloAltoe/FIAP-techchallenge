@@ -50,7 +50,7 @@ public class UsuarioController implements UsuarioSwaggerOperations {
     }
 
     @Override
-    @PutMapping("/{id}/senha")
+    @PutMapping("senha/{id}")
     public void atualizarSenha(@PathVariable Long id, @RequestParam String novaSenha) {
         service.atualizarSenha(id, novaSenha);
     }
@@ -61,5 +61,10 @@ public class UsuarioController implements UsuarioSwaggerOperations {
         return service.login(userLogin, senha);
     }
 
-    
+    @Override
+    @PutMapping("tipo/{id}")
+    public void atualizarTipoUsuario(@PathVariable Long id, @RequestParam Long tipoUsuarioId) {
+        service.atualizarTipoUsuario(id, tipoUsuarioId);
+    }
+
 }

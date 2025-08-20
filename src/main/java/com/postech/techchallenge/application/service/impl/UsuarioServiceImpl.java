@@ -8,7 +8,10 @@ import com.postech.techchallenge.application.dto.request.UsuarioRequest;
 import com.postech.techchallenge.application.dto.response.UsuarioResponse;
 import com.postech.techchallenge.application.mapper.UsuarioMapper;
 import com.postech.techchallenge.application.service.UsuarioService;
+import com.postech.techchallenge.domain.repository.TipoUsuarioRepository;
 import com.postech.techchallenge.domain.repository.UsuarioRepository;
+import com.postech.techchallenge.domain.entities.TipoUsuario;
+import com.postech.techchallenge.domain.entities.Usuario;
 import com.postech.techchallenge.domain.exception.LoginNaoEncontradoException;
 import com.postech.techchallenge.domain.exception.UsuarioNaoEncontradoException;
 import com.postech.techchallenge.infrastructure.config.EncryptionHelper;
@@ -16,11 +19,16 @@ import com.postech.techchallenge.infrastructure.config.EncryptionHelper;
 @Service
 public class UsuarioServiceImpl implements UsuarioService {
 
-    private final UsuarioRepository repository;
+    private final UsuarioRepository usuarioRepository;
+    private final TipoUsuarioRepository tipoUsuarioRepository;
     private final EncryptionHelper encryptionHelper;
 
-    public UsuarioServiceImpl(UsuarioRepository repository, EncryptionHelper encryptionHelper) {
-        this.repository = repository;
+    public UsuarioServiceImpl(
+            UsuarioRepository usuarioRepository,
+            TipoUsuarioRepository tipoUsuarioRepository,
+            EncryptionHelper encryptionHelper) {
+        this.usuarioRepository = usuarioRepository;
+        this.tipoUsuarioRepository = tipoUsuarioRepository;
         this.encryptionHelper = encryptionHelper;
     }
 
@@ -28,13 +36,13 @@ public class UsuarioServiceImpl implements UsuarioService {
     public UsuarioResponse criar(UsuarioRequest request) {
         var entity = UsuarioMapper.toEntity(request);
         entity.setSenha(encryptionHelper.encrypt(request.getSenha())); // Criptografar a senha
-        var salvo = repository.save(entity);
+        var salvo = usuarioRepository.save(entity);
         return UsuarioMapper.toResponse(salvo);
     }
 
     @Override
     public UsuarioResponse buscarPorId(Long id) {
-        var usuario = repository.findById(id)
+        var usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new UsuarioNaoEncontradoException(id));
 
         return UsuarioMapper.toResponse(usuario);
@@ -42,7 +50,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public List<UsuarioResponse> listarTodos() {
-        return repository.findAll()
+        return usuarioRepository.findAll()
                 .stream()
                 .map(UsuarioMapper::toResponse)
                 .toList();
@@ -50,15 +58,15 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public void deletar(Long id) {
-        if (!repository.existsById(id)) {
+        if (!usuarioRepository.existsById(id)) {
             throw new UsuarioNaoEncontradoException(id);
         }
-        repository.deleteById(id);
+        usuarioRepository.deleteById(id);
     }
 
     @Override
     public UsuarioResponse atualizar(Long id, UsuarioRequest request) {
-        var usuarioExistente = repository.findById(id)
+        var usuarioExistente = usuarioRepository.findById(id)
                 .orElseThrow(() -> new UsuarioNaoEncontradoException(id));
 
         usuarioExistente.setNome(request.getNome());
@@ -67,24 +75,24 @@ public class UsuarioServiceImpl implements UsuarioService {
         usuarioExistente.setSenha(encryptionHelper.encrypt(request.getSenha())); // Criptografar a senha
         usuarioExistente.setUltimaAlteracao(java.time.LocalDate.now());
 
-        var atualizado = repository.save(usuarioExistente);
+        var atualizado = usuarioRepository.save(usuarioExistente);
         return UsuarioMapper.toResponse(atualizado);
     }
 
     @Override
     public void atualizarSenha(Long id, String novaSenha) {
-        var usuarioExistente = repository.findById(id)
+        var usuarioExistente = usuarioRepository.findById(id)
                 .orElseThrow(() -> new UsuarioNaoEncontradoException(id));
 
         usuarioExistente.setSenha(encryptionHelper.encrypt(novaSenha)); // Criptografar a senha
         usuarioExistente.setUltimaAlteracao(java.time.LocalDate.now());
 
-        repository.save(usuarioExistente);
+        usuarioRepository.save(usuarioExistente);
     }
 
     @Override
     public UsuarioResponse login(String userLogin, String senha) {
-        var usuario = repository.findByUserLogin(userLogin)
+        var usuario = usuarioRepository.findByUserLogin(userLogin)
                 .orElseThrow(() -> new LoginNaoEncontradoException(userLogin));
 
         String senhaDescriptografada = encryptionHelper.decrypt(usuario.getSenha());
@@ -93,5 +101,17 @@ public class UsuarioServiceImpl implements UsuarioService {
         }
 
         return UsuarioMapper.toResponse(usuario);
+    }
+
+    @Override
+    public void atualizarTipoUsuario(Long usuarioId, Long tipoUsuarioId) {
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
+
+        TipoUsuario tipoUsuario = tipoUsuarioRepository.findById(tipoUsuarioId)
+                .orElseThrow(() -> new IllegalArgumentException("Tipo de usuário inválido."));
+
+        usuario.setTipoUsuario(tipoUsuario);
+        usuarioRepository.save(usuario);
     }
 }

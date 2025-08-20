@@ -62,4 +62,12 @@ public interface UsuarioSwaggerOperations {
         })
         UsuarioResponse login(String userLogin, String senha);
 
+        @Operation(summary = "Atualiza o tipo de usuário")
+        @ApiResponses(value = {
+                        @ApiResponse(responseCode = "200", description = "Tipo de usuário atualizado com sucesso", content = @Content(mediaType = "application/json", schema = @Schema(implementation = UsuarioResponse.class))),
+                        @ApiResponse(responseCode = "400", description = "Dados inválidos"),
+                        @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
+        })
+        void atualizarTipoUsuario(Long id, Long tipoUsuarioId);
+
 }

@@ -15,4 +15,5 @@ public class UsuarioResponse {
     private String userLogin;
     private String senha;
     private LocalDate ultimaAlteracao;
+    private Long tipoUsuarioId;
   }
